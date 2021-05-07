@@ -476,3 +476,7 @@ It's better that you call this function yourself at Game End.
 
 Or if you're too lazy, you can let GM handle that, simply set the `Final Function:` in the Extension Properties to `libmulti_quit`.
 
+Return value:
+  - Success: `1`
+  - Failure: `0` if for some reason we failed, or `-1` if you're calling this function more than once. (better NOT to do it!)
+

@@ -350,7 +350,7 @@ Return value:
   - Success: `!= 0`
   - Failure: `0`
 
-## libmulti_set_active_window
+### libmulti_set_active_window
 Arguments:
   - `window` - window index or `-1` for the game's main window.
 
@@ -364,7 +364,7 @@ Return value:
   - Success: `1`
   - Failure: less than `1`
 
-## libmulti_set_foreground_window
+### libmulti_set_foreground_window
 Arguments:
   - `window` - window index or `-1` for the game's main window.
 
@@ -378,7 +378,7 @@ Return value:
   - Success: `1`
   - Failure: less than `1`
 
-## libmulti_has_focus
+### libmulti_has_focus
 Arguments:
   - `window` - window index or `-1` for the game's main window.
 
@@ -390,7 +390,7 @@ Return value:
   - Success: `1` for yes, and `0` for no.
   - Failure: less than `0`.
 
-## libmulti_get_active_window
+### libmulti_get_active_window
 Arguments:
   - Nothing.
 
@@ -402,7 +402,7 @@ Return value:
   - Success: `-1` or higher.
   - Failure: less than `-1`.
 
-## libmulti_get_foreground_window
+### libmulti_get_foreground_window
 Arguments:
   - Nothing.
 
@@ -414,7 +414,7 @@ Return value:
   - Success: `-1` or higher.
   - Failure: less than `-1`.
 
-## libmulti_register_callbacks
+### libmulti_register_callbacks
 
 Just ignore it. Don't call it. Never reference this function in your code.
 
@@ -423,7 +423,7 @@ If you do, you will crash stuff. It's only supposed to be called by GM automatic
 Return value:
   - Nothing, it cannot return anything.
 
-## libmulti_make_bitmap
+### libmulti_make_bitmap
 Arguments:
   - `window` - window index
   - `width` - width of the image

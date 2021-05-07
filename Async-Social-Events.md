@@ -88,7 +88,9 @@ Keys:
 Analogue of the GameMaker's mouse events.
 
 leftdown - Left Pressed
+
 leftup - Left Released
+
 and so on...
 
 ## libmulti_input

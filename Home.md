@@ -463,3 +463,16 @@ Please be so kind and scale the surface yourself if you don't want the border.
 Return value:
   - Success: `1`
   - Failure: less than `1`
+
+### libmulti_quit
+Arguments:
+  - No arguments.
+
+Purpose:
+
+This function will forcefully destroy all windows created by libmulti, free all Direct2D targets, all bitmaps, and unregister the `LibMultiNikIsAFool` class.
+
+It's better that you call this function yourself at Game End.
+
+Or if you're too lazy, you can let GM handle that, simply set the `Final Function:` in the Extension Properties to `libmulti_quit`.
+

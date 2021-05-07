@@ -48,6 +48,9 @@ libmulti_make_bitmap(window, 800, 600, buffer_get_address(buff));
 if (libmulti_exists(window)) libmulti_destroy(window);
 if (surface_exists(surf)) surface_free(surf);
 if (buffer_exists(buff)) buffer_delete(buff);
+
+var ok = libmulti_quit();
+if (ok) show_debug_message("libmulti was freed correctly.");
 ```
 
 Have questions about the example? Don't be shy to ask!

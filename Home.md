@@ -613,7 +613,7 @@ Arguments:
 
 Purpose:
 
-`libmulti_set_min_width` and `libmulti_set_min_width` combined in one function.
+`libmulti_set_min_width` and `libmulti_set_min_height` combined in one function.
 
 Return value:
   - Success: `1`
@@ -627,7 +627,7 @@ Arguments:
 
 Purpose:
 
-`libmulti_set_max_width` and `libmulti_set_max_width` combined in one function.
+`libmulti_set_max_width` and `libmulti_set_max_height` combined in one function.
 
 Return value:
   - Success: `1`

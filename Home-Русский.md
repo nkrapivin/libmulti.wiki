@@ -233,218 +233,222 @@
   - Провал: цифра меньше `1`.
 
 ### libmulti_set_width
-Arguments:
-  - `window` - window index
-  - `width` - coordinate
+Аргументы:
+  - `window` - индекс окна
+  - `width` - высота
 
-Purpose:
+Что делает:
 
-Sets the windows's client area width.
+Ставит высоту рабочей области окна.
 
-Return value:
-  - Success: `1`
-  - Failure: value less than `1`.
+Что возвращает:
+  - Успех: `1`
+  - Провал: цифра меньше `1`.
 
 ### libmulti_set_height
-Arguments:
-  - `window` - window index
-  - `height` - coordinate
+Аргументы:
+  - `window` - индекс окна
+  - `height` - высота
 
-Purpose:
+Что делает:
 
-Sets the windows's client area height.
+Ставит высоту рабочей области окна
 
-Return value:
-  - Success: `1`
-  - Failure: value less than `1`.
+Что возвращает:
+  - Успех: `1`
+  - Провал: цифра меньше `1`.
 
 ### libmulti_set_position
-Arguments:
-  - `window` - window index
-  - `x` - coordinate x
-  - `y` - coordinate y
+Аргументы:
+  - `window` - индекс окна
+  - `x` - координата x
+  - `y` - координата y
 
-Purpose:
+Что делает:
 
-Works exactly like `window_set_position()`.
+То же что и `window_set_position()`.
 
-Return value:
-  - Success: `1`
-  - Failure: value less than `1`.
+Что возвращает:
+  - Успех: `1`
+  - Провал: цифра меньше `1`.
 
 ### libmulti_set_size
-Arguments:
-  - `window` - window index
-  - `width` - new width
-  - `height` - new height
+Аргументы:
+  - `window` - индекс окна
+  - `width` - ширина
+  - `height` - высота
 
-Purpose:
+Что делает:
 
-Works exactly like `window_set_size()`.
+То же что и `window_set_size()`.
 
-Return value:
-  - Success: `1`
-  - Failure: value less than `1`.
+Что возвращает:
+  - Успех: `1`
+  - Провал: цифра меньше `1`.
 
 ### libmulti_set_rectangle
-Arguments:
-  - `window` - window index
-  - `x` - coordinate x
-  - `y` - coordinate y
-  - `width` - new width
-  - `height` - new height
+Аргументы:
+  - `window` - индекс окна
+  - `x` - координата x
+  - `y` - координата y
+  - `width` - ширина
+  - `height` - высота
 
-Purpose:
+Что делает:
 
-Works exactly like `window_set_rectangle()`.
+То же что и `window_set_rectangle()`.
 
-Return value:
-  - Success: `1`
-  - Failure: value less than `1`.
+Что возвращает:
+  - Успех: `1`
+  - Провал: цифра меньше `1`.
 
 ### libmulti_get_nonclient_left
-Arguments:
-  - `window` - window index
+Аргументы:
+  - `window` - индекс окна
 
-Purpose:
+Что делает:
 
-Returns the `left` (aka `x`) offset of the non-client area. (it's usually negative)
+Возвращает `left` (или `x`) сдвиг нерабочей области окна. (он обычно отрицательный)
 
-Return value:
-  - Success: `!= 0`
-  - Failure: `0`
+Что возвращает:
+  - Успех: `!= 0`
+  - Провал: `0`
 
 ### libmulti_get_nonclient_top
-Arguments:
-  - `window` - window index
+Аргументы:
+  - `window` - индекс окна
 
-Purpose:
+Что делает:
 
-Returns the `top` (aka `y`) offset of the non-client area. (it's usually negative)
+Возвращает `top` (или `y`) сдвиг нерабочей области окна. (он обычно отрицательный)
 
-Return value:
-  - Success: `!= 0`
-  - Failure: `0`
+Что возвращает:
+  - Успех: `!= 0`
+  - Провал: `0`
 
 ### libmulti_get_nonclient_right
-Arguments:
-  - `window` - window index
+Аргументы:
+  - `window` - индекс окна
 
-Purpose:
+Что делает:
 
-Returns the `right` (aka `width`) offset of the non-client area. (it's usually positive)
+Возвращает `right` (или `width`) сдвиг нерабочей области окна. (он обычно положительный)
 
-Return value:
-  - Success: `!= 0`
-  - Failure: `0`
+Что возвращает:
+  - Успех: `!= 0`
+  - Провал: `0`
 
 ### libmulti_get_nonclient_bottom
-Arguments:
-  - `window` - window index
+Аргументы:
+  - `window` - индекс окна
 
-Purpose:
+Что делает:
 
-Returns the `bottom` (aka `height`) offset of the non-client area. (it's usually positive)
+Возвращает `bottom` (или `height`) сдвиг нерабочей области окна. (он обычно положительный)
 
-Return value:
-  - Success: `!= 0`
-  - Failure: `0`
+Что возвращает:
+  - Успех: `!= 0`
+  - Провал: `0`
 
 ### libmulti_set_active_window
-Arguments:
-  - `window` - window index or `-1` for the game's main window.
+Аргументы:
+  - `window` - индекс окна или `-1` для окна игры.
 
-Purpose:
+Что делает:
 
-Sets the passed window as an `active`, an active window is the one that gets the input.
+Ставит окошко как активное, активное окно это то, которое ловит ввод.
 
-Usually an `active` window also becomes `foreground` asap, but WinAPI is WinAPI and I have no idea I just want to sleep.
+Обычно активное окно так-же становится foreground окном, но WinAPI это WinAPI и я понятия не имею как это работает.
 
-Return value:
-  - Success: `1`
-  - Failure: less than `1`
+Судя по MSDN активное и foreground окно это вещи разные.
+
+Что возвращает:
+  - Успех: `1`
+  - Провал: цифра меньше `1`
 
 ### libmulti_set_foreground_window
-Arguments:
-  - `window` - window index or `-1` for the game's main window.
+Аргументы:
+  - `window` - индекс окна или `-1` для окна игры.
 
-Purpose:
+Что делает:
 
-Sets the passed window as `foreground`, a foreground window is the one that has it's border highlighted.
+Ставит окошко как foreground, это просто окно которое сейчас находится на переднем плане.
 
-Again, usually a `foreground` window also becomes `active` asap, but as usual, I'd rather sleep than mess with WinAPI.
+Судя по MSDN, foreground окно не всегда значит что оно активное, но мои опыты говорят что это не так.
 
-Return value:
-  - Success: `1`
-  - Failure: less than `1`
+Как только окно ставится как foreground, оно через кадр становится активным, не знаю почему.
+
+Что возвращает:
+  - Успех: `1`
+  - Провал: цифра меньше `1`
 
 ### libmulti_has_focus
-Arguments:
-  - `window` - window index or `-1` for the game's main window.
+Аргументы:
+  - `window` - индекс окна или `-1` для окна игры.
 
-Purpose:
+Что делает:
 
-Checks to see if the passed window is also a `foreground` window. (if it is, it also means it's probably active.)
+Проверяет что окошко сейчас на переднем плане. (это ещё значит что оно скорее всего активное)
 
-Return value:
-  - Success: `1` for yes, and `0` for no.
-  - Failure: less than `0`.
+Что возвращает:
+  - Успех: `1` если да, `0` если нет.
+  - Провал: цифра меньше `0`.
 
 ### libmulti_get_active_window
-Arguments:
-  - Nothing.
+Аргументы:
+  - Ничего.
 
-Purpose:
+Что делает:
 
-Returns the index of the current active window, or -1 if it's the game window.
+Возвращает индекс активного окна, или -1 если это окно игры.
 
-Return value:
-  - Success: `-1` or higher.
-  - Failure: less than `-1`.
+Что возвращает:
+  - Успех: `-1` или индекс.
+  - Провал: цифра меньше `-1`.
 
 ### libmulti_get_foreground_window
-Arguments:
-  - Nothing.
+Аргументы:
+  - Ничего.
 
-Purpose:
+Что делает:
 
-Returns the index of the current active window, or -1 if it's the game window.
+Возвращает индекс активного окна, или -1 если это окно игры.
 
-Return value:
-  - Success: `-1` or higher.
-  - Failure: less than `-1`.
+Что возвращает:
+  - Успех: `-1` или индекс.
+  - Провал: цифра меньше `-1`.
 
 ### libmulti_register_callbacks
 
-Just ignore it. Don't call it. Never reference this function in your code.
+Не вызывайте эту функцию, она нужна только для того чтобы работали Async Social события.
 
-If you do, you will crash stuff. It's only supposed to be called by GM automatically, never by you.
+Если вы вызовете её руками, то у вас скорее всего просто вылетит игра.
 
-Return value:
-  - Nothing, it cannot return anything.
+Что возвращает:
+  - Ничего, она не может ничего вернуть.
 
 ### libmulti_make_bitmap
-Arguments:
-  - `window` - window index
-  - `width` - width of the image
-  - `height` - height of the image
-  - `buffer_address` - `buffer_get_address()` of the buffer that contains the image
+Аргументы:
+  - `window` - индекс окна
+  - `width` - ширина поверхности
+  - `height` - высота поверхности
+  - `buffer_ADDRESS` - `buffer_get_address()` буффера который содержит картинку
 
-Purpose:
+Что делает:
 
-This function creates a Direct2D bitmap from raw BGRA data, where the Alpha channel is ignored.
+Эта функция создаёт битмап Direct2D из BGRA данных, где канал прозрачности игнорируется.
 
-Then it forces the window to redraw everything inside itself, thus updating the image.
+Затем она заставляет окошко перерисовать всё внутри себя, тем самым перерисовывая и изображение.
 
-If the window is being dragged or sized while you call this function, the image will get updated once the user stops dragging or sizing the window.
+Если в момент вызова функции окошко тащат или дёргают, то изображение обновится только после того как пользователь отпустит окно.
 
-Very simple example of this function:
+Очень простенький пример использования:
 ```gml
-/// Somewhere in the Draw Event
+/// Где-то в Draw
 var surf = surface_create(640, 480);
 
 surface_set_target(surf);
-draw_text(32, 32, "hugs are awesome, aren't they?");
+draw_text(32, 32, "обнимашки классные, не так ли?");
 surface_reset_target();
 
 var buff = buffer_create(640 * 480 * 4, buffer_fixed, 1);
@@ -453,30 +457,29 @@ surface_free(surf);
 libmulti_make_bitmap(window, 640, 480, buffer_get_address(buff));
 buffer_delete(buff);
 
-// of course it's a very bad idea to recreate the surface and the buffer every frame.
+// естественно фигачить поверхность и буффер каждый кадр это плохая идея. но ради примера можно.
 ```
+Если размер изображения не совпадает с размером окна, он будет отрисован в центре окна и вокруг него будет чёрная рамка.
 
-If the bitmap size does not match the window's size, it will be drawn in the center of the window, surrounded by a black border.
+Если она вам не нужна, масштабируйте поверхность руками (`surface_resize()`).
 
-Please be so kind and scale the surface yourself if you don't want the border.
-
-Return value:
-  - Success: `1`
-  - Failure: less than `1`
+Что возвращает:
+  - Успех: `1`
+  - Провал: цифра меньше `1`
 
 ### libmulti_quit
-Arguments:
-  - No arguments.
+Аргументы:
+  - Нет.
 
-Purpose:
+Что делает:
 
-This function will forcefully destroy all windows created by libmulti, free all Direct2D targets, all bitmaps, and unregister the `LibMultiNikIsAFool` class.
+Эта функция прибьёт все окна, уничтожит все ресурсы Direct2D, и выгрузит класс `LibMultiNikIsAFool`.
 
-It's better that you call this function yourself at Game End.
+Её лучше вызывать где-то в Game End событии, но только если вы реально выходите из игры, а не `game_restart()`.
 
-Or if you're too lazy, you can let GM handle that, simply set the `Final Function:` in the Extension Properties to `libmulti_quit`.
+Или если вы слишком ленивый, можете в настройках расширения в `Final Function:` поставить функцию на `libmulti_quit` что перенесёт всю работу на GM.
 
-Return value:
-  - Success: `1`
-  - Failure: `0` if for some reason we failed, or `-1` if you're calling this function more than once. (better NOT to do it!)
+Что возвращает:
+  - Успех: `1`
+  - Провал: `0` если что-то пошло не так, или `-1` если вы уже вызывали эту функцию. (лучше так НЕ делать!)
 

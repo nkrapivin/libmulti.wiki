@@ -1,6 +1,7 @@
-# libmulti examples
+# libmulti examples / примеры libmulti
 
 Here's the most basic one, just drawing:
+Вот самый простой, рисуем в окошке:
 ```gml
 ///Create
 if (!libmulti_present()) {
@@ -54,6 +55,7 @@ if (ok) show_debug_message("libmulti was freed correctly.");
 ```
 
 Have questions about the example? Don't be shy to ask!
+Есть вопросы? Не стесняйтесь!
 - Discord (preferred): nik#5351
-- VK (Russian only, also preferred but less): https://vk.com/nkrapivindev
+- VK (только по-русски, пожалуйста): https://vk.com/nkrapivindev
 - Reddit: /u/tijesef

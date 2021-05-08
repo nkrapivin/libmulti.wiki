@@ -518,3 +518,165 @@ Return value:
   - Success: `1`
   - Failure: `0` if for some reason we failed, or `-1` if you're calling this function more than once. (better NOT to do it!)
 
+### libmulti_set_window_style
+Arguments:
+  - `window` - window index
+  - `is_extended` - true if yes, false if you want regular window style.
+  - `value` - style bitmask
+
+Purpose:
+
+Allows you to set window's styles after creating it.
+
+Keep in mind that doing so may screw up some functions that calculate width/height.
+
+Styles constants can be found here: https://docs.microsoft.com/en-us/windows/win32/winmsg/constants
+
+Return value:
+  - Success: previous style bitmask
+  - Failure: `0`
+
+### libmulti_get_window_style
+Arguments:
+  - `window` - window index
+  - `is_extended` - true if yes, false if you want regular window style.
+
+Purpose:
+
+Allows you to get the current window/extended style bitmask.
+
+Then you can bitwise OR new parameters to it, etc.
+
+Styles constants can be found here: https://docs.microsoft.com/en-us/windows/win32/winmsg/constants
+
+Return value:
+  - Success: the style bitmask
+  - Failure: `0`
+
+### libmulti_set_min_width
+Arguments:
+  - `window` - window index
+  - `width` - minimum width
+
+Purpose:
+
+Works exactly like `window_set_min_width()`.
+
+Return value:
+  - Success: `1`
+  - Failure: value less than `1`
+
+### libmulti_set_min_height
+Arguments:
+  - `window` - window index
+  - `height` - minimum height
+
+Purpose:
+
+Works exactly like `window_set_min_height()`.
+
+Return value:
+  - Success: `1`
+  - Failure: value less than `1`
+
+### libmulti_set_max_width
+Arguments:
+  - `window` - window index
+  - `width` - maximum width
+
+Purpose:
+
+Works exactly like `window_set_max_width()`.
+
+Return value:
+  - Success: `1`
+  - Failure: value less than `1`
+
+### libmulti_set_max_height
+Arguments:
+  - `window` - window index
+  - `width` - maximum height
+
+Purpose:
+
+Works exactly like `window_set_max_height()`.
+
+Return value:
+  - Success: `1`
+  - Failure: value less than `1`
+
+### libmulti_set_min_size
+Arguments:
+  - `window` - window index
+  - `width` - minimum width
+  - `height` - minimum height
+
+Purpose:
+
+`libmulti_set_min_width` and `libmulti_set_min_width` combined in one function.
+
+Return value:
+  - Success: `1`
+  - Failure: value less than `1`
+
+### libmulti_set_max_size
+Arguments:
+  - `window` - window index
+  - `width` - maximum width
+  - `height` - maximum height
+
+Purpose:
+
+`libmulti_set_max_width` and `libmulti_set_max_width` combined in one function.
+
+Return value:
+  - Success: `1`
+  - Failure: value less than `1`
+
+### libmulti_get_min_width
+Arguments:
+  - `window` - window index
+
+Purpose:
+
+Gets the minimum window width, or -1 if there's no limit.
+
+Return value:
+  - Success: minimum allowed width or -1
+  - Failure: value less than -1
+
+### libmulti_get_min_height
+Arguments:
+  - `window` - window index
+
+Purpose:
+
+Gets the minimum window height, or -1 if there's no limit.
+
+Return value:
+  - Success: minimum allowed height or -1
+  - Failure: value less than -1
+
+### libmulti_get_max_width
+Arguments:
+  - `window` - window index
+
+Purpose:
+
+Gets the maximum window width, or -1 if there's no limit.
+
+Return value:
+  - Success: maximum allowed width or -1
+  - Failure: value less than -1
+
+### libmulti_get_max_height
+Arguments:
+  - `window` - window index
+
+Purpose:
+
+Gets the maximum window height, or -1 if there's no limit.
+
+Return value:
+  - Success: maximum allowed height or -1
+  - Failure: value less than -1

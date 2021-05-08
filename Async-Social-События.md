@@ -54,55 +54,57 @@
 Если мышка двигается достаточно быстро, это событие может вообще и не появиться.
 
 ## libmulti_mouseleave
-Keys:
-  - `window` - window index associated with this event.
+Ключи:
+  - `window` - индекс окна
 
-Happens as soon as the mouse leaves the window's client area.
+Происходит когда мышь покидает рабочую область окна.
 
-You can't access the mouse's position here, since it is already outside of the window's bounds.
+Тут нет ключей `x` и `y` т.к. мышка уже вне рабочей области.
 
-Feel free to use GameMaker's functions to try to get it, I don't care.
+Если вам очень нужно получить координаты мышки, то пользуйтесь функциями GameMaker.
 
 ## libmulti_pastetext
-Keys:
-  - `window` - window index associated with this event.
-  - `contents` - the text as a string, or `0` as a number if an error has occurred.
+Ключи:
+  - `window` - индекс окна
+  - `contents` - текст как строка, или `0` как число если произошла ошибка.
 
-Happens when the user tries to paste some text into a window.
+Происходит когда пользователь пытается вставить текст в окно.
 
-If, for some reason, the clipboard cannot be accessed, `contents` will be a number `0` and not a string.
+Если по какой-то причине, буфер обмена нельзя прочитать то `contents` будет `0` а не строка.
 
-You can use the `is_string` function to check if the `contents` value is really a string.
+Можете использовать функцию `is_string` для проверки что `contents` действительно строка.
 
 ## libmulti_leftdown/libmulti_leftup/libmulti_rightdown/libmulti_rightup/libmulti_middledown/libmulti_middleup
-Keys:
-  - `window` - window index associated with this event.
-  - `x` - x position of the mouse, relative to your window's client area.
-  - `y` - y position of the mouse, relative to your window's client area.
+Ключи:
+  - `window` - индекс окна
+  - `x` - x координата мышки, относительно рабочей области окна.
+  - `y` - y координата мышки, относительно рабочей области окна.
 
-Analogue of the GameMaker's mouse events.
+То же что и Mouse события в GameMaker.
 
 leftdown - Left Pressed
 
 leftup - Left Released
 
-and so on...
+и так далее...
 
 ## libmulti_input
-Keys:
-  - `window` - window index associated with this event.
-  - `character` - raw UTF-16 character code as a number.
-  - `as_string` - `character` converted from a UTF-16 character into a UTF-8/GM:S string.
-  - `repeat_count` - see MSDN and `WM_CHAR` event in particular.
-  - `scan_code` - see MSDN and `WM_CHAR` event in particular.
-  - `is_extended_key` - see MSDN and `WM_CHAR` event in particular.
-  - `reserved` - see MSDN and `WM_CHAR` event in particular.
-  - `context_code` - see MSDN and `WM_CHAR` event in particular.
-  - `previous_state` - see MSDN and `WM_CHAR` event in particular.
-  - `transition_state` - see MSDN and `WM_CHAR` event in particular.
+Ключи:
+  - `window` - индекс окна.
+  - `character` - символ как код UTF-16.
+  - `as_string` - `character` переведённый из UTF-16 в UTF-8/GM:S строку.
+  - `repeat_count` - см. MSDN и описание события `WM_CHAR`.
+  - `scan_code` - см. MSDN и описание события `WM_CHAR`.
+  - `is_extended_key` - см. MSDN и описание события `WM_CHAR`.
+  - `reserved` - см. MSDN и описание события `WM_CHAR`.
+  - `context_code` - см. MSDN и описание события `WM_CHAR`.
+  - `previous_state` - см. MSDN и описание события `WM_CHAR`.
+  - `transition_state` - см. MSDN и описание события `WM_CHAR`.
 
-Happens when the user presses a keyboard key while some libmulti window is active.
+Происходит когда пользователь печатает в окно.
 
-Enter key is `$0D` (carriage return). You may want to replace that with `$0A` (actual newline) when appending to a string.
-Backspace is `$08`, you may want to simply delete the last character of the string instead of appending that character.
-and so on, see the ASCII character table for more info about special characters.
+Клавиша Enter это `$0D` (carriage return). Вы может быть захотите заменить символ на `$0A` (новая строка).
+
+Backspace это `$08`, вы наверное будете просто удалять последний символ строки.
+и так далее, погуглите специальные ASCII символы.
+

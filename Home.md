@@ -145,14 +145,26 @@ Return value:
   - Failure: an empty string
 
 ### libmulti_set_game_window
+### LEGACY GAMEMAKER USERS, USE libmulti_set_game_window_real INSTEAD!
+### IT HAS THE SAME SYNTAX, ONLY THE NAME IS DIFFERENT.
 Arguments:
-  - `window_handle` - the value returned by `window_handle()` (a GM:S function)
+  - `window_handle` - the value returned by `window_handle()`.
 
 Purpose:
 
 Some functions related to focus/active windows need to know what window is managed by the engine.
 
 It's recommended that you tell the extension which window it is, by passing it the result of `window_handle()`.
+
+(e.g. `libmulti_set_game_window(window_handle());`)
+
+Legacy GameMaker users, you cannot call this function in the Game Start or first Create event.
+
+Because legacy GameMaker will only create it's window once the first Draw event starts.
+
+I'd recommend doing an `alarm[0] = 2;` or some other way of doing it.
+
+Studio users, you're sane.
 
 Return value:
   - Success: `1`
@@ -423,7 +435,33 @@ If you do, you will crash stuff. It's only supposed to be called by GM automatic
 Return value:
   - Nothing, it cannot return anything.
 
+### libmulti_make_bitmap_from_file
+### THIS FUNCTION IS ONLY FOR LEGACY USERS
+### STUDIO USERS, USE libmulti_make_bitmap INSTEAD
+Arguments:
+  - `window` - window index
+  - `fullpath` - **full path** to a **.bmp** file to draw inside the window
+
+Purpose:
+
+Since legacy GameMaker had no `pointer` type, you need to write a .bmp file instead.
+
+Very simple example:
+```gml
+surface_set_target(surf);
+draw_clear(c_yellow);
+surface_reset_target();
+
+fullpath = temp_directory + "\__temp.bmp"; // must be a full path and end with .bmp
+surface_save(surf, fullpath);
+libmulti_make_bitmap_from_file(window, fullpath);
+```
+
+After the function returns the file is not used or locked.
+
 ### libmulti_make_bitmap
+### THIS FUNCTION WILL ONLY WORK IN GM:STUDIO
+### LEGACY USERS, USE libmulti_make_bitmap_from_file INSTEAD
 Arguments:
   - `window` - window index
   - `width` - width of the image

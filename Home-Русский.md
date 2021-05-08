@@ -426,7 +426,32 @@
 Что возвращает:
   - Ничего, она не может ничего вернуть.
 
+### libmulti_make_bitmap_from_file
+### ПОЛЬЗОВАТЕЛИ GM STUDIO, ИСПОЛЬЗУЙТЕ libmulti_make_bitmap
+Аргументы:
+  - `window` - индекс окна
+  - `fullpath` - **полный путь** до **.bmp** файла который отрисовать в окне
+
+Т.к. в старом GameMaker нельзя получать адрес буфера в памяти (там вообще их нет),
+
+приходится гонять туда сюда .bmp файлики, ладно хоть их грузить можно быстрее чем .png.
+
+Простенький пример:
+
+```gml
+// ...
+surface_reset_target();
+
+surface_save(surf, temp_directory + "\__temp.bmp");
+libmulti_make_bitmap_from_file(window, temp_directory + "\__temp.bmp");
+```
+
+Что возвращает:
+  - Успех: `1`
+  - Провал: цифра меньше `1`
+
 ### libmulti_make_bitmap
+### ПОЛЬЗОВАТЕЛИ ВЕРСИЙ GM ДО STUDIO, ИСПОЛЬЗУЙТЕ libmulti_make_bitmap_from_file
 Аргументы:
   - `window` - индекс окна
   - `width` - ширина поверхности

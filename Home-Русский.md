@@ -147,7 +147,7 @@
 ### ПОЛЬЗОВАТЕЛИ ВЕРСИЙ GAMEMAKER ДО STUDIO, ИСПОЛЬЗУЙТЕ libmulti_set_game_window_real
 ### У НЕЁ ТАКОЙ ЖЕ СИНТАКСИС, ТОЛЬКО НАЗВАНИЕ ДРУГОЕ!
 Аргументы:
-  - `window_handle` - значение возвращённое `window_handle()` (функция в GMS)
+  - `window_handle` - значение возвращённое `window_handle()` (функция в GameMaker)
 
 Что делает:
 

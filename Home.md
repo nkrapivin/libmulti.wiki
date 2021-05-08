@@ -680,3 +680,4 @@ Gets the maximum window height, or -1 if there's no limit.
 Return value:
   - Success: maximum allowed height or -1
   - Failure: value less than -1
+

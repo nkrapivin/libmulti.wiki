@@ -681,3 +681,30 @@ Return value:
   - Success: maximum allowed height or -1
   - Failure: value less than -1
 
+### libmulti_mouse_get_x
+Arguments:
+  - `window` - window index
+
+Purpose:
+
+Returns the x mouse coordinate relative to the window's **client area**.
+
+If you want to get the screen position, please use GameMaker's functions for this.
+
+Return value:
+  - Success: coordinate
+  - Failure: `0`
+
+### libmulti_mouse_get_y
+Arguments:
+  - `window` - window index
+
+Purpose:
+
+Returns the y mouse coordinate relative to the window's **client area**.
+
+If you want to get the screen position, please use GameMaker's functions for this.
+
+Return value:
+  - Success: coordinate
+  - Failure: `0`

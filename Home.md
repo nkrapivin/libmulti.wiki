@@ -708,3 +708,31 @@ If you want to get the screen position, please use GameMaker's functions for thi
 Return value:
   - Success: coordinate
   - Failure: `0`
+
+### libmulti_set_gms2_pixel_format
+Arguments:
+  - `truefalse` - true or false
+
+Purpose:
+
+Enables or disables GMS 2 pixel format.
+
+You must call `libmulti_set_gms2_pixel_format(true);` if you're using GMS 2.
+
+Otherwise, R and B color channels will be swapped, not something you'd want.
+
+Return value:
+  - Success: old value
+  - Failure: `-1`
+
+### libmulti_get_gms2_pixel_format
+Arguments:
+  - No arguments.
+
+Purpose:
+
+Returns `true` if the GMS 2 pixel format is enabled, `false` if it isn't.
+
+Return value:
+  - Success: `true` or `false`
+  - Failure: `-1`
